@@ -7,6 +7,7 @@ const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');
 const { router: userRoutes } = require('./routes/users'); // Destructure router
 const messageRoutes = require('./routes/messages');
+const Message = require('./models/Message');
 
 dotenv.config();
 
@@ -41,6 +42,7 @@ io.on('connection', (socket) => {
   socket.on('join', (userId) => {
     onlineUsers.set(userId, socket.id);
     io.emit('onlineStatus', { userId, online: true });
+    console.log(onlineUsers)
   });
 
   // Send message

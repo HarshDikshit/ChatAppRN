@@ -1,5 +1,5 @@
 import io from 'socket.io-client';
 
-const socket = io('http://10.0.2.2:5000'); // Same as above
+const socket = io('https://chat-app-rn.vercel.app/'); // Same as above
 
 export default socket;
